@@ -1,0 +1,309 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+}
+
+enum ContentType {
+  PERSPECTIVE
+  PRACTICAL_NOTE
+  ARTICLE
+}
+
+enum PublishStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ConsultationStatus {
+  NEW
+  CONTACTED
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+}
+
+enum Visibility {
+  PRIVATE
+  PUBLIC
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(EDITOR)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions            Session[]
+  passwordResetTokens PasswordResetToken[]
+  authoredContent     ContentItem[]        @relation("ContentAuthor")
+  revisions           ContentRevision[]
+  auditLogs           AuditLog[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  ipAddress String
+  email     String
+  success   Boolean
+  createdAt DateTime @default(now())
+
+  @@index([ipAddress, createdAt])
+  @@index([email, createdAt])
+}
+
+model Category {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  nameEn      String
+  nameAm      String
+  description String?
+  scope       String        @default("ALL") // ALL, PERSPECTIVE, PRACTICAL_NOTE, ARTICLE, PORTFOLIO
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  contents    ContentItem[]
+  portfolios  PortfolioEntry[]
+}
+
+model Tag {
+  id        String       @id @default(cuid())
+  slug      String       @unique
+  nameEn    String
+  nameAm    String
+  createdAt DateTime     @default(now())
+
+  contents  ContentTag[]
+}
+
+model MediaAsset {
+  id          String   @id @default(cuid())
+  filename    String
+  url         String
+  mimeType    String
+  sizeBytes   Int
+  width       Int?
+  height      Int?
+  category    String   @default("General")
+  altTextEn   String   @default("")
+  altTextAm   String   @default("")
+  description String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  featuredInContent   ContentItem[]    @relation("ContentFeaturedImage")
+  featuredInPortfolio PortfolioEntry[] @relation("PortfolioFeaturedImage")
+}
+
+model ContentItem {
+  id              String        @id @default(cuid())
+  type            ContentType
+  slug            String        @unique
+  status          PublishStatus @default(DRAFT)
+  featured        Boolean       @default(false)
+  featuredHome    Boolean       @default(false)
+  readTimeMinutes Int           @default(4)
+  authorName      String        @default("Hana Tesfaye Debele (LLB, LLM)")
+  authorId        String?
+  author          User?         @relation("ContentAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+  categoryId      String?
+  category        Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  featuredImageId String?
+  featuredImage   MediaAsset?   @relation("ContentFeaturedImage", fields: [featuredImageId], references: [id], onDelete: SetNull)
+  legalTopic      String        @default("") // Practical Notes topic
+  relatedIdsJson  String        @default("[]") // JSON array of related ContentItem IDs
+  publishedAt     DateTime?
+  scheduledAt     DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  translations ContentTranslation[]
+  tags         ContentTag[]
+  revisions    ContentRevision[]
+
+  @@index([type, status])
+  @@index([scheduledAt])
+}
+
+model ContentTranslation {
+  id                 String      @id @default(cuid())
+  contentId          String
+  content            ContentItem @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  locale             String      // "en" | "am"
+  title              String
+  excerpt            String      @default("")
+  bodyHtml           String      @default("")
+  quotations         String      @default("") // Perspectives quotations / highlights
+  references         String      @default("") // Perspectives references / Practical Notes related legislation
+  seoTitle           String      @default("")
+  seoDescription     String      @default("")
+  canonicalUrl       String      @default("")
+  ogImageUrl         String      @default("")
+  updatedAt          DateTime    @updatedAt
+
+  @@unique([contentId, locale])
+}
+
+model ContentTag {
+  contentId String
+  tagId     String
+  content   ContentItem @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  tag       Tag         @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([contentId, tagId])
+}
+
+model ContentRevision {
+  id          String      @id @default(cuid())
+  contentId   String
+  content     ContentItem @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  editorId    String?
+  editor      User?       @relation(fields: [editorId], references: [id], onDelete: SetNull)
+  snapshotJson String
+  note        String      @default("")
+  createdAt   DateTime    @default(now())
+
+  @@index([contentId, createdAt])
+}
+
+model PortfolioEntry {
+  id                       String        @id @default(cuid())
+  slug                     String        @unique
+  status                   PublishStatus @default(DRAFT)
+  visibility               Visibility    @default(PRIVATE)
+  isAnonymized             Boolean       @default(true)
+  confidentialityConfirmed Boolean       @default(false)
+  featured                 Boolean       @default(false)
+  yearOrDate               String        @default("")
+  industry                 String        @default("")
+  servicesInvolved         String        @default("")
+  clientName               String        @default("") // Never exposed publicly if isAnonymized=true
+  categoryId               String?
+  category                 Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  featuredImageId          String?
+  featuredImage            MediaAsset?   @relation("PortfolioFeaturedImage", fields: [featuredImageId], references: [id], onDelete: SetNull)
+  galleryJson              String        @default("[]") // JSON array of image URLs
+  publishedAt              DateTime?
+  createdAt                DateTime      @default(now())
+  updatedAt                DateTime      @updatedAt
+
+  translations PortfolioTranslation[]
+
+  @@index([status, visibility])
+}
+
+model PortfolioTranslation {
+  id             String         @id @default(cuid())
+  portfolioId    String
+  portfolio      PortfolioEntry @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  locale         String         // "en" | "am"
+  title          String
+  summary        String         @default("")
+  description    String         @default("")
+  seoTitle       String         @default("")
+  seoDescription String         @default("")
+  updatedAt      DateTime       @updatedAt
+
+  @@unique([portfolioId, locale])
+}
+
+model ConsultationRequest {
+  id                String             @id @default(cuid())
+  fullName          String
+  phone             String
+  preferredLanguage String
+  serviceCategory   String
+  preferredDate     String
+  enquiry           String             @default("")
+  status            ConsultationStatus @default(NEW)
+  internalNotes     String             @default("")
+  ipHash            String             @default("")
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model WebsitePage {
+  id          String        @id @default(cuid())
+  slug        String        @unique // home, about, practice-areas, approach, faq, contact, footer, navigation
+  title       String
+  status      PublishStatus @default(PUBLISHED)
+  updatedAt   DateTime      @updatedAt
+
+  translations WebsitePageTranslation[]
+}
+
+model WebsitePageTranslation {
+  id             String      @id @default(cuid())
+  pageId         String
+  page           WebsitePage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  locale         String      // "en" | "am"
+  contentJson    String      // Structured JSON matching the page's editable dictionary section
+  draftJson      String?     // Optional unpublished draft JSON for preview
+  seoTitle       String      @default("")
+  seoDescription String      @default("")
+  updatedAt      DateTime    @updatedAt
+
+  @@unique([pageId, locale])
+}
+
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String
+  entityType String
+  entityId   String   @default("")
+  details    String   @default("")
+  ipAddress  String   @default("")
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
+}

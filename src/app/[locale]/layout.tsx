@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { isValidLocale, locales, Locale } from "@/lib/i18n";
 import { getDictionary } from "@/content";
@@ -29,9 +30,19 @@ export default async function LocaleLayout({
   return (
     <div lang={locale} className="flex min-h-screen flex-col bg-ivory text-charcoal">
       <LangSync locale={locale} />
-      <Header locale={locale} dict={dict} />
+      <Suspense fallback={<div className="h-[73px] border-b editorial-border bg-ivory" />}>
+        <Header locale={locale} dict={dict} />
+      </Suspense>
       <main id="main-content" className="flex-1">
-        {children}
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-7xl px-5 py-24 text-sm text-muted">
+              Loading...
+            </div>
+          }
+        >
+          {children}
+        </Suspense>
       </main>
       <Footer locale={locale} dict={dict} />
       <FloatingWhatsApp

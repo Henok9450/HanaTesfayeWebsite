@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { MapPin, Clock, Mail, Phone, MessageCircle, Shield } from "lucide-react";
 import { isValidLocale, defaultLocale, Locale } from "@/lib/i18n";
-import { getDictionary } from "@/content";
+import { getEffectiveDictionary } from "@/lib/public-cms";
 import { buildPageMetadata } from "@/lib/metadata";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { PageHero } from "@/components/PageHero";
@@ -15,7 +15,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: raw } = await params;
   const locale: Locale = isValidLocale(raw) ? raw : defaultLocale;
-  const dict = getDictionary(locale);
+  const dict = await getEffectiveDictionary(locale);
 
   return buildPageMetadata({
     locale,
@@ -32,7 +32,7 @@ export default async function ContactPage({
 }) {
   const { locale: raw } = await params;
   const locale: Locale = isValidLocale(raw) ? raw : defaultLocale;
-  const dict = getDictionary(locale);
+  const dict = await getEffectiveDictionary(locale);
 
   const address = locale === "am" ? siteConfig.officeAddress.am : siteConfig.officeAddress.en;
   const hours = locale === "am" ? siteConfig.officeHours.am : siteConfig.officeHours.en;

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { isValidLocale, defaultLocale, localizePath, Locale } from "@/lib/i18n";
-import { getDictionary } from "@/content";
+import { getEffectiveDictionary } from "@/lib/public-cms";
 import { buildPageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/PageHero";
 import { EditorialLink } from "@/components/EditorialButton";
@@ -14,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: raw } = await params;
   const locale: Locale = isValidLocale(raw) ? raw : defaultLocale;
-  const dict = getDictionary(locale);
+  const dict = await getEffectiveDictionary(locale);
 
   return buildPageMetadata({
     locale,
@@ -31,7 +31,7 @@ export default async function AboutPage({
 }) {
   const { locale: raw } = await params;
   const locale: Locale = isValidLocale(raw) ? raw : defaultLocale;
-  const dict = getDictionary(locale);
+  const dict = await getEffectiveDictionary(locale);
 
   const credentialRows = [
     { label: dict.about.educationLabel, value: dict.about.educationValue },

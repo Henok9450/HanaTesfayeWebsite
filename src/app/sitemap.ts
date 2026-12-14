@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { ContentType, PublishStatus, Visibility } from "@prisma/client";
 import { locales } from "@/lib/i18n";
-import { getDictionary } from "@/content";
 import { siteConfig } from "@/config/site";
+import { prisma } from "@/lib/db";
 
 const staticRoutes = [
   "",
@@ -9,13 +10,17 @@ const staticRoutes = [
   "/practice-areas",
   "/approach",
   "/insights",
+  "/perspectives",
+  "/practical-notes",
+  "/articles",
+  "/selected-experience",
   "/faq",
   "/contact",
   "/privacy-policy",
   "/legal-disclaimer",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
 
   for (const route of staticRoutes) {
@@ -35,22 +40,63 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  const enArticles = getDictionary("en").insightsPage.articles;
-  for (const article of enArticles) {
-    for (const locale of locales) {
-      entries.push({
-        url: `${siteConfig.siteUrl}/${locale}/insights/${article.slug}`,
-        lastModified: new Date(article.publishedAt),
-        changeFrequency: "monthly",
-        priority: 0.7,
-        alternates: {
-          languages: {
-            en: `${siteConfig.siteUrl}/en/insights/${article.slug}`,
-            am: `${siteConfig.siteUrl}/am/insights/${article.slug}`,
-          },
+  try {
+    const [publishedContent, publishedPortfolio] = await Promise.all([
+      prisma.contentItem.findMany({
+        where: { status: PublishStatus.PUBLISHED },
+        select: { slug: true, type: true, updatedAt: true },
+      }),
+      prisma.portfolioEntry.findMany({
+        where: {
+          status: PublishStatus.PUBLISHED,
+          visibility: Visibility.PUBLIC,
+          confidentialityConfirmed: true,
         },
-      });
+        select: { slug: true, updatedAt: true },
+      }),
+    ]);
+
+    for (const item of publishedContent) {
+      const seg =
+        item.type === ContentType.PERSPECTIVE
+          ? "perspectives"
+          : item.type === ContentType.PRACTICAL_NOTE
+            ? "practical-notes"
+            : "articles";
+      for (const locale of locales) {
+        entries.push({
+          url: `${siteConfig.siteUrl}/${locale}/${seg}/${item.slug}`,
+          lastModified: item.updatedAt,
+          changeFrequency: "monthly",
+          priority: 0.7,
+          alternates: {
+            languages: {
+              en: `${siteConfig.siteUrl}/en/${seg}/${item.slug}`,
+              am: `${siteConfig.siteUrl}/am/${seg}/${item.slug}`,
+            },
+          },
+        });
+      }
     }
+
+    for (const p of publishedPortfolio) {
+      for (const locale of locales) {
+        entries.push({
+          url: `${siteConfig.siteUrl}/${locale}/selected-experience/${p.slug}`,
+          lastModified: p.updatedAt,
+          changeFrequency: "monthly",
+          priority: 0.65,
+          alternates: {
+            languages: {
+              en: `${siteConfig.siteUrl}/en/selected-experience/${p.slug}`,
+              am: `${siteConfig.siteUrl}/am/selected-experience/${p.slug}`,
+            },
+          },
+        });
+      }
+    }
+  } catch {
+    // Fallback gracefully if DB is unavailable during static build
   }
 
   return entries;

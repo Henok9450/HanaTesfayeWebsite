@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { isValidLocale, defaultLocale, localizePath, Locale } from "@/lib/i18n";
 import { getDictionary } from "@/content";
+import { getEffectiveDictionary, getPublicContentList } from "@/lib/public-cms";
 import { buildPageMetadata } from "@/lib/metadata";
 import { EditorialLink } from "@/components/EditorialButton";
 import { PageTransition, Reveal } from "@/components/MotionPrimitives";
@@ -29,12 +30,18 @@ export async function generateMetadata({
 
 export default async function HomePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ preview?: string }>;
 }) {
   const { locale: raw } = await params;
+  const { preview } = await searchParams;
   const locale: Locale = isValidLocale(raw) ? raw : defaultLocale;
-  const dict = getDictionary(locale);
+  const [dict, cmsItems] = await Promise.all([
+    getEffectiveDictionary(locale, preview === "1" ? "home" : undefined),
+    getPublicContentList({ locale }),
+  ]);
 
   return (
     <PageTransition>
@@ -322,44 +329,52 @@ export default async function HomePage({
           </Reveal>
 
           <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {dict.insightsPage.articles.slice(0, 3).map((article, idx) => (
-              <Reveal key={article.slug} delay={idx * 0.06}>
-                <article className="group flex h-full flex-col border editorial-border bg-ivory-soft">
-                  <div className="relative aspect-16/10 w-full overflow-hidden border-b editorial-border">
-                    <Image
-                      src={article.coverImage}
-                      alt={article.coverAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.15em] text-gold">
-                      <span>{article.category}</span>
-                      <span className="text-muted">{article.readTime}</span>
+            {cmsItems.slice(0, 3).map((item, idx) => {
+              const targetPath =
+                item.type === "PERSPECTIVE"
+                  ? `/perspectives/${item.slug}`
+                  : item.type === "PRACTICAL_NOTE"
+                    ? `/practical-notes/${item.slug}`
+                    : `/articles/${item.slug}`;
+              return (
+                <Reveal key={item.id} delay={idx * 0.06}>
+                  <article className="group flex h-full flex-col border editorial-border bg-ivory-soft">
+                    <div className="relative aspect-16/10 w-full overflow-hidden border-b editorial-border">
+                      <Image
+                        src={item.coverImage}
+                        alt={item.coverAlt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
                     </div>
-                    <h3 className="mt-3 font-serif text-2xl font-medium text-forest leading-snug group-hover:text-burgundy transition-colors">
-                      <Link href={localizePath(locale, `/insights/${article.slug}`)}>
-                        {article.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-charcoal/80">
-                      {article.excerpt}
-                    </p>
-                    <div className="mt-5 pt-4 border-t editorial-border">
-                      <Link
-                        href={localizePath(locale, `/insights/${article.slug}`)}
-                        className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-forest group-hover:text-gold"
-                      >
-                        <span>{dict.common.readArticle}</span>
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
+                    <div className="flex flex-1 flex-col p-6">
+                      <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.15em] text-gold">
+                        <span>{item.categoryName || item.type.replace(/_/g, " ")}</span>
+                        <span className="text-muted">{item.readTimeMinutes} min</span>
+                      </div>
+                      <h3 className="mt-3 font-serif text-2xl font-medium text-forest leading-snug group-hover:text-burgundy transition-colors">
+                        <Link href={localizePath(locale, targetPath)}>
+                          {item.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-3 flex-1 text-sm leading-relaxed text-charcoal/80">
+                        {item.excerpt}
+                      </p>
+                      <div className="mt-5 pt-4 border-t editorial-border">
+                        <Link
+                          href={localizePath(locale, targetPath)}
+                          className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-forest group-hover:text-gold"
+                        >
+                          <span>{dict.common.readArticle}</span>
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>

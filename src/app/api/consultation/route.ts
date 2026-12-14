@@ -1,5 +1,7 @@
+import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { prisma } from "@/lib/db";
 
 const consultationSchema = z.object({
   fullName: z.string().trim().min(2).max(120),
@@ -71,6 +73,20 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+
+    // Persist consultation request in database for Admin Consultation Management
+    const ipHash = crypto.createHash("sha256").update(ip).digest("hex").slice(0, 16);
+    await prisma.consultationRequest.create({
+      data: {
+        fullName: cleanData.fullName,
+        phone: cleanData.phone,
+        preferredLanguage: cleanData.preferredLanguage,
+        serviceCategory: cleanData.serviceCategory,
+        preferredDate: cleanData.preferredDate,
+        enquiry: cleanData.enquiry || "",
+        ipHash,
+      },
+    });
 
     // Optional server-side email notification via Resend when configured
     const resendKey = process.env.RESEND_API_KEY;
