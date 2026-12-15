@@ -56,7 +56,7 @@ export default async function HomePage({
               </p>
             </div>
 
-            <h1 className="font-serif text-4xl font-medium tracking-tight text-forest sm:text-6xl lg:text-[4.25rem] leading-[1.08]">
+            <h1 className="font-serif text-3xl font-medium tracking-tight text-forest sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem] leading-[1.1]">
               {dict.home.heroHeadline}
             </h1>
 
@@ -64,7 +64,7 @@ export default async function HomePage({
               {dict.home.heroSubheadline}
             </p>
 
-            <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-3 sm:gap-4 pt-2 sm:flex-row sm:items-center">
               <EditorialLink href={localizePath(locale, "/contact")} variant="primary">
                 {dict.home.heroPrimaryCta}
               </EditorialLink>
@@ -73,7 +73,7 @@ export default async function HomePage({
               </EditorialLink>
             </div>
 
-            <div className="grid grid-cols-3 gap-6 border-t editorial-border pt-8 max-w-lg">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6 border-t editorial-border pt-6 sm:pt-8 max-w-lg">
               <div>
                 <p className="font-serif text-xl font-medium text-forest">{dict.common.location}</p>
                 <p className="mt-1 text-xs text-muted">{dict.common.brandTitle}</p>

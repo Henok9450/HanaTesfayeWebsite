@@ -46,6 +46,7 @@ body {
   color: var(--color-charcoal);
   font-family: var(--font-sans);
   line-height: 1.65;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

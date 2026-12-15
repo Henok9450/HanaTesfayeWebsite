@@ -45,7 +45,7 @@ export function FloatingWhatsApp({
   const telegramUrl = getTelegramUrl();
 
   return (
-    <div className="fixed bottom-6 right-5 z-40 flex flex-col items-center gap-3">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-center gap-2.5 sm:gap-3">
       {telegramUrl && (
         <a
           href={telegramUrl}
@@ -53,7 +53,7 @@ export function FloatingWhatsApp({
           rel="noopener noreferrer"
           aria-label={telegramLabel}
           title={telegramLabel}
-          className="flex h-12 w-14 items-center justify-center rounded-full bg-[#0099E5] shadow-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0099E5] focus-visible:ring-offset-2"
+          className="flex h-11 w-12 sm:h-12 sm:w-14 items-center justify-center rounded-full bg-[#0099E5] shadow-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0099E5] focus-visible:ring-offset-2"
         >
           <TelegramIcon />
         </a>
@@ -66,7 +66,7 @@ export function FloatingWhatsApp({
           rel="noopener noreferrer"
           aria-label={label}
           title={label}
-          className="flex h-12 w-14 items-center justify-center rounded-full bg-[#1FAF6E] shadow-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1FAF6E] focus-visible:ring-offset-2"
+          className="flex h-11 w-12 sm:h-12 sm:w-14 items-center justify-center rounded-full bg-[#1FAF6E] shadow-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1FAF6E] focus-visible:ring-offset-2"
         >
           <WhatsAppIcon />
         </a>
@@ -75,7 +75,7 @@ export function FloatingWhatsApp({
           href={localizePath(locale, "/contact")}
           aria-label={`${label} — ${fallbackNote}`}
           title={fallbackNote}
-          className="flex h-12 w-14 items-center justify-center rounded-full bg-[#1FAF6E] shadow-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1FAF6E] focus-visible:ring-offset-2"
+          className="flex h-11 w-12 sm:h-12 sm:w-14 items-center justify-center rounded-full bg-[#1FAF6E] shadow-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1FAF6E] focus-visible:ring-offset-2"
         >
           <WhatsAppIcon />
         </Link>

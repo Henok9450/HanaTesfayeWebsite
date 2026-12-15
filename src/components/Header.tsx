@@ -59,35 +59,35 @@ export function Header({
           : "bg-ivory border-b editorial-border"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3.5 sm:px-8 xl:gap-6 xl:px-10 xl:py-4">
         {/* Brand Wordmark */}
         <Link
           href={localizePath(locale, "/")}
-          className="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+          className="group flex shrink-0 items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
         >
           <span
-            className="flex h-10 w-10 items-center justify-center border border-forest/25 bg-forest text-ivory font-serif text-lg tracking-wider transition-colors group-hover:border-gold group-hover:text-gold-light"
+            className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center border border-forest/25 bg-forest text-ivory font-serif text-base sm:text-lg tracking-wider transition-colors group-hover:border-gold group-hover:text-gold-light"
             aria-hidden="true"
           >
             HT
           </span>
           <div className="flex flex-col">
-            <span className="font-serif text-xl font-semibold tracking-tight text-forest leading-none">
+            <span className="font-serif text-lg sm:text-xl font-semibold tracking-tight text-forest leading-none whitespace-nowrap">
               {dict.common.brandName}
             </span>
-            <span className="mt-1 text-[11px] uppercase tracking-[0.18em] text-muted">
+            <span className="mt-1 text-[10px] uppercase tracking-[0.14em] text-muted whitespace-nowrap">
               {dict.common.brandTitle}
             </span>
           </div>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden xl:flex items-center gap-5 2xl:gap-7" aria-label="Main Navigation">
+        <nav className="hidden xl:flex items-center justify-center gap-5 2xl:gap-8" aria-label="Main Navigation">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`whitespace-nowrap text-sm tracking-wide transition-colors py-1 border-b ${
+              className={`whitespace-nowrap text-[13px] 2xl:text-sm tracking-wide transition-colors py-1 border-b ${
                 isActive(item.href)
                   ? "text-forest font-medium border-gold"
                   : "text-charcoal/80 border-transparent hover:text-forest hover:border-forest/30"
@@ -106,7 +106,7 @@ export function Header({
             onClick={() => {
               document.cookie = `NEXT_LOCALE=${alternateLocale}; path=/; max-age=31536000; SameSite=Lax`;
             }}
-            className="inline-flex whitespace-nowrap items-center gap-1.5 border border-charcoal/20 px-3 py-1.5 text-xs font-medium tracking-wider text-charcoal transition-colors hover:border-forest hover:bg-forest hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+            className="inline-flex whitespace-nowrap items-center gap-1.5 border border-charcoal/20 px-2.5 2xl:px-3 py-1.5 text-xs font-medium tracking-wider text-charcoal transition-colors hover:border-forest hover:bg-forest hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
             aria-label={`${dict.nav.languageLabel}: ${alternateLocale === "am" ? "አማርኛ" : "English"}`}
           >
             <Globe className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
@@ -117,7 +117,7 @@ export function Header({
 
           <Link
             href={localizePath(locale, "/contact")}
-            className="whitespace-nowrap bg-forest px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-forest-deep hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
+            className="whitespace-nowrap bg-forest px-4 2xl:px-5 py-2.5 text-[11px] 2xl:text-xs font-medium uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-forest-deep hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
           >
             {dict.nav.bookConsultation}
           </Link>
