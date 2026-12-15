@@ -47,6 +47,7 @@ export const amDictionary: SiteDictionary = {
       "የዋትስአፕ ስልክ ቁጥር በቅንብር ውስጥ ገና አልተሞላም።",
     whatsappPrefill:
       "ሰላም፣ ከሃና ተስፋዬ የሕግ አማካሪ ቢሮ ጋር የምክክር ቀጠሮ ለመያዝ እፈልጋለሁ።",
+    telegramCta: "በቴሌግራም (Telegram) ያነጋግሩን",
     editableNotice:
       "ማሳሰቢያ፡ የትርጉም እና የግል መረጃ ቦታዎች ከመታተማቸው በፊት በባለሙያ መረጋገጥ አለባቸው።",
   },
@@ -486,6 +487,7 @@ export const amDictionary: SiteDictionary = {
     emailLabel: "ኢሜይል",
     phoneLabel: "ስልክ",
     whatsappLabel: "ዋትስአፕ",
+    telegramLabel: "ቴሌግራም",
     contactNotConfigured: "ከመታተሙ በፊት የሚሞላ",
     confidentialityTitle: "አስፈላጊ የምስጢራዊነት ማሳሰቢያ",
     confidentialityBody:

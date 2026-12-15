@@ -48,6 +48,7 @@ export const enDictionary: SiteDictionary = {
       "WhatsApp number pending final configuration in environment settings.",
     whatsappPrefill:
       "Hello, I would like to request a legal consultation with Hana Tesfaye's office.",
+    telegramCta: "Message via Telegram",
     editableNotice:
       "Editable Content Notice: Specific biographical and credential placeholders should be verified and updated prior to publication.",
   },
@@ -493,6 +494,7 @@ export const enDictionary: SiteDictionary = {
     emailLabel: "Email",
     phoneLabel: "Telephone",
     whatsappLabel: "WhatsApp",
+    telegramLabel: "Telegram",
     contactNotConfigured: "To be confirmed prior to publication",
     confidentialityTitle: "Important Confidentiality Notice",
     confidentialityBody:

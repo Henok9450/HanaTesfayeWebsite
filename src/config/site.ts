@@ -8,6 +8,9 @@ export const siteConfig = {
     /[^0-9]/g,
     ""
   ),
+  telegramTarget: (
+    process.env.NEXT_PUBLIC_TELEGRAM_USERNAME || "+251955333858"
+  ).replace(/^@/, ""),
   contactPhone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+251 95 533 3858",
   secondaryPhone: process.env.NEXT_PUBLIC_SECONDARY_PHONE || "+251 92 107 7915",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hanatesfaye042@gmail.com",
@@ -37,4 +40,11 @@ export function getWhatsAppUrl(message: string): string | null {
   }
   const encoded = encodeURIComponent(message);
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${encoded}`;
+}
+
+export function getTelegramUrl(): string | null {
+  if (!siteConfig.telegramTarget) {
+    return null;
+  }
+  return `https://t.me/${siteConfig.telegramTarget}`;
 }

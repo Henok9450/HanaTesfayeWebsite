@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { MapPin, Clock, Mail, Phone, MessageCircle, Shield } from "lucide-react";
+import { MapPin, Clock, Mail, Phone, MessageCircle, Send, Shield } from "lucide-react";
 import { isValidLocale, defaultLocale, Locale } from "@/lib/i18n";
 import { getEffectiveDictionary } from "@/lib/public-cms";
 import { buildPageMetadata } from "@/lib/metadata";
-import { getWhatsAppUrl, siteConfig } from "@/config/site";
+import { getTelegramUrl, getWhatsAppUrl, siteConfig } from "@/config/site";
 import { PageHero } from "@/components/PageHero";
 import { ConsultationForm } from "@/components/ConsultationForm";
 import { PageTransition } from "@/components/MotionPrimitives";
@@ -37,6 +37,7 @@ export default async function ContactPage({
   const address = locale === "am" ? siteConfig.officeAddress.am : siteConfig.officeAddress.en;
   const hours = locale === "am" ? siteConfig.officeHours.am : siteConfig.officeHours.en;
   const whatsappUrl = getWhatsAppUrl(dict.common.whatsappPrefill);
+  const telegramUrl = getTelegramUrl();
 
   return (
     <PageTransition>
@@ -133,24 +134,43 @@ export default async function ContactPage({
                 </div>
               </dl>
 
-              <div className="border-t editorial-border pt-6">
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted mb-3">
-                  {dict.contactPage.whatsappLabel}
-                </p>
-                {whatsappUrl ? (
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2.5 border border-forest bg-forest px-5 py-3 text-xs font-medium uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-forest-deep hover:text-gold-light"
-                  >
-                    <MessageCircle className="h-4 w-4 text-gold-light" aria-hidden="true" />
-                    <span>{dict.common.whatsappCta}</span>
-                  </a>
-                ) : (
-                  <p className="border border-dashed border-charcoal/25 bg-ivory p-3.5 text-xs text-muted">
-                    {dict.common.whatsappNotConfigured}
+              <div className="border-t editorial-border pt-6 space-y-4">
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted mb-3">
+                    {dict.contactPage.whatsappLabel}
                   </p>
+                  {whatsappUrl ? (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-2.5 border border-forest bg-forest px-5 py-3 text-xs font-medium uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-forest-deep hover:text-gold-light"
+                    >
+                      <MessageCircle className="h-4 w-4 text-gold-light" aria-hidden="true" />
+                      <span>{dict.common.whatsappCta}</span>
+                    </a>
+                  ) : (
+                    <p className="border border-dashed border-charcoal/25 bg-ivory p-3.5 text-xs text-muted">
+                      {dict.common.whatsappNotConfigured}
+                    </p>
+                  )}
+                </div>
+
+                {telegramUrl && (
+                  <div>
+                    <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted mb-3">
+                      {dict.contactPage.telegramLabel}
+                    </p>
+                    <a
+                      href={telegramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-2.5 border border-forest bg-ivory px-5 py-3 text-xs font-medium uppercase tracking-[0.14em] text-forest transition-colors hover:bg-forest hover:text-ivory"
+                    >
+                      <Send className="h-4 w-4 text-gold" aria-hidden="true" />
+                      <span>{dict.common.telegramCta}</span>
+                    </a>
+                  </div>
                 )}
               </div>
             </div>

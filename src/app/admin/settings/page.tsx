@@ -23,6 +23,7 @@ export default async function AdminSettingsPage() {
           { key: "contactPhone", label: "Primary Telephone" },
           { key: "secondaryPhone", label: "Secondary Telephone" },
           { key: "whatsappNumber", label: "WhatsApp Number (digits with country code)" },
+          { key: "telegramUsername", label: "Telegram Username or Phone (e.g. +251955333858)" },
           { key: "officeAddressEn", label: "Office Address (English)", multiline: true },
           { key: "officeAddressAm", label: "Office Address (Amharic)", multiline: true },
           {

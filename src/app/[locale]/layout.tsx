@@ -48,6 +48,7 @@ export default async function LocaleLayout({
       <FloatingWhatsApp
         locale={locale}
         label={dict.common.whatsappCta}
+        telegramLabel={dict.common.telegramCta}
         prefillMessage={dict.common.whatsappPrefill}
         fallbackNote={dict.common.whatsappNotConfigured}
       />

@@ -77,6 +77,7 @@ export interface SiteDictionary {
     whatsappCta: string;
     whatsappNotConfigured: string;
     whatsappPrefill: string;
+    telegramCta: string;
     editableNotice: string;
   };
   home: {
@@ -177,6 +178,7 @@ export interface SiteDictionary {
     emailLabel: string;
     phoneLabel: string;
     whatsappLabel: string;
+    telegramLabel: string;
     contactNotConfigured: string;
     confidentialityTitle: string;
     confidentialityBody: string;
