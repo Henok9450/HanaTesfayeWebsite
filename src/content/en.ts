@@ -242,19 +242,21 @@ export const enDictionary: SiteDictionary = {
         id: "general-legal-services",
         number: "04",
         slug: "general-legal-services",
-        title: "General Legal Services",
-        subtitle: "Individual, Organizational & Advisory Matters",
+        title: "General Legal Services & Advocacy",
+        subtitle: "Advocacy on Any Legal Matter, Divorce & Succession",
         summary:
-          "Accessible legal consultations, document preparation, and clear procedural guidance for everyday and complex legal questions.",
+          "Providing advocacy on any legal matter, accessible legal consultations, and dedicated representation in divorce, succession, and general legal matters.",
         description:
-          "Individuals and organizations often encounter legal questions that require an objective, knowledgeable perspective before taking action. We provide structured legal opinions, document guidance, and clear explanations of available options.",
+          "Individuals and organizations often encounter legal matters requiring both objective legal counsel and skilled courtroom advocacy. We provide advocacy on any legal matter, structured legal opinions, document guidance, and dedicated representation in divorce, succession, and civil matters.",
         scopeNote:
-          "[Editable Placeholder: Customize general legal service scope as confirmed by Hana Tesfaye.]",
+          "[Editable Placeholder: Customize additional general legal service details as confirmed by Hana Tesfaye.]",
         keyMatters: [
+          "Advocacy and legal representation on any legal matter",
+          "Divorce and family law matters",
+          "Succession and inheritance matters",
           "Initial legal assessments and written guidance",
           "Review of formal correspondence and legal notices",
           "Advisory support for non-profit and community organizations",
-          "Referral coordination when specialized representation is required",
         ],
       },
     ],
