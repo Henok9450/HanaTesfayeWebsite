@@ -121,24 +121,24 @@ export const enDictionary: SiteDictionary = {
     eyebrow: "About Hana",
     title: "Hana Tesfaye Debele (LLB, LLM)",
     subtitle:
-      "Attorney & Law Consultant providing principled, clear, and client-focused legal guidance in Addis Ababa, Ethiopia.",
+      "Attorney-at-Law and Legal Consultant before All Federal Courts — Addis Ababa, Ethiopia.",
     introTitle: "Practice Overview",
     introParagraphs: [
-      "Hana Tesfaye Debele (LLB, LLM) is an independent Attorney and Law Consultant based in Summit, Addis Ababa, Ethiopia. Her practice focuses on delivering clear, structured, and reliable legal counsel to businesses, individuals, and organizations navigating legal matters within Ethiopia.",
-      "[Editable Placeholder: Add any additional biography narrative or specific practice highlights approved by Hana Tesfaye Debele.]",
+      "Hana Tesfaye Debele (LLB, LLM) is an independent Attorney-at-Law and Legal Consultant before All Federal Courts based in Summit, Addis Ababa, Ethiopia. Her practice focuses on delivering clear, structured, and reliable legal counsel to businesses, individuals, and organizations navigating legal matters within Ethiopia.",
+      "Holding an LLB from Dilla University (2009) and an LLM from Ethiopian Civil Service University (2015), she combines strong academic grounding with dedicated courtroom advocacy and practical legal advisory across corporate, commercial, contractual, divorce, succession, and general legal matters.",
     ],
     credentialsTitle: "Credentials & Background",
     credentialsNote:
-      "Academic degrees reflect details provided on her professional card; additional institution and bar details can be expanded below.",
+      "Verified academic qualifications and federal court licensure.",
     educationLabel: "Education",
     educationValue:
-      "LLB (Bachelor of Laws), LLM (Master of Laws) — [Editable: add university names & years if desired]",
+      "LLB — Dilla University (2009); LLM — Ethiopian Civil Service University (2015)",
     admissionsLabel: "Title & Licensure",
     admissionsValue:
-      "Attorney & Law Consultant (ጠበቃ እና የሕግ አማካሪ) — [Editable: add license number if desired]",
-    experienceLabel: "Professional Background",
+      "Attorney-at-Law and Legal Consultant before All Federal Courts",
+    experienceLabel: "Practice Focus",
     experienceValue:
-      "[Editable Placeholder: Summary of verified legal practice and advisory experience]",
+      "Legal advisory and advocacy before all Federal Courts across corporate, commercial, contractual, divorce, succession, and general legal matters.",
     languagesLabel: "Working Languages",
     languagesValue: "English and Amharic (አማርኛ)",
     valuesTitle: "Core Professional Values",
