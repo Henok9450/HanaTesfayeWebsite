@@ -144,9 +144,9 @@ export default async function ContactPage({
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2.5 border border-forest bg-forest px-5 py-3 text-xs font-medium uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-forest-deep hover:text-gold-light"
+                      className="inline-flex w-full items-center justify-center gap-2.5 border border-[#1FAF6E] bg-[#1FAF6E] px-5 py-3 text-xs font-medium uppercase tracking-[0.14em] text-white transition-colors hover:border-[#19995F] hover:bg-[#19995F]"
                     >
-                      <MessageCircle className="h-4 w-4 text-gold-light" aria-hidden="true" />
+                      <MessageCircle className="h-4 w-4 text-white" aria-hidden="true" />
                       <span>{dict.common.whatsappCta}</span>
                     </a>
                   ) : (
@@ -165,9 +165,9 @@ export default async function ContactPage({
                       href={telegramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2.5 border border-forest bg-ivory px-5 py-3 text-xs font-medium uppercase tracking-[0.14em] text-forest transition-colors hover:bg-forest hover:text-ivory"
+                      className="inline-flex w-full items-center justify-center gap-2.5 border border-[#0099E5] bg-[#0099E5] px-5 py-3 text-xs font-medium uppercase tracking-[0.14em] text-white transition-colors hover:border-[#0086C9] hover:bg-[#0086C9]"
                     >
-                      <Send className="h-4 w-4 text-gold" aria-hidden="true" />
+                      <Send className="h-4 w-4 text-white" aria-hidden="true" />
                       <span>{dict.common.telegramCta}</span>
                     </a>
                   </div>
