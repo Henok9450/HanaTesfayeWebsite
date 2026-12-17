@@ -387,7 +387,8 @@ async function main() {
     contactEmail: "hanatesfaye042@gmail.com",
     contactPhone: "+251 95 533 3858",
     secondaryPhone: "+251 92 107 7915",
-    whatsappNumber: "251955333858",
+    whatsappNumber: "251921077915",
+    telegramUsername: "Hana410",
     officeAddressEn:
       "Summit, next to Federal First Instance Court (on the left), Hewan Beauty Training Building, Office No. 110, Addis Ababa, Ethiopia",
     officeAddressAm:

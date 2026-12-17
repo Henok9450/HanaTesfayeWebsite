@@ -4,12 +4,12 @@ export const siteConfig = {
   brandNameAm: "ሀና ተስፋዬ ደበሌ",
   proposedDomain: "hanatesfaye.com",
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://hanatesfaye.com").replace(/\/+$/, ""),
-  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "251955333858").replace(
+  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "251921077915").replace(
     /[^0-9]/g,
     ""
   ),
   telegramTarget: (
-    process.env.NEXT_PUBLIC_TELEGRAM_USERNAME || "+251955333858"
+    process.env.NEXT_PUBLIC_TELEGRAM_USERNAME || "Hana410"
   ).replace(/^@/, ""),
   contactPhone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+251 95 533 3858",
   secondaryPhone: process.env.NEXT_PUBLIC_SECONDARY_PHONE || "+251 92 107 7915",
