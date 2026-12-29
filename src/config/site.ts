@@ -2,8 +2,8 @@ export const siteConfig = {
   brandName: "Hana Tesfaye",
   fullLegalName: "Hana Tesfaye Debele (LLB, LLM)",
   brandNameAm: "ሀና ተስፋዬ ደበሌ",
-  proposedDomain: "hanatesfaye.com",
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://hanatesfaye.com").replace(/\/+$/, ""),
+  proposedDomain: "hanatesfayelegal.com",
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://hanatesfayelegal.com").replace(/\/+$/, ""),
   whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "251921077915").replace(
     /[^0-9]/g,
     ""
