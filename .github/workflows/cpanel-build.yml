@@ -1,0 +1,44 @@
+name: Build .next for cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma Client and build Next.js
+        env:
+          DATABASE_URL: "postgresql://user:pass@localhost:5432/db"
+          AUTH_SECRET: "build-time-placeholder-secret"
+          NEXT_PUBLIC_SITE_URL: "https://hanatesfayelegal.com"
+          NEXT_PUBLIC_WHATSAPP_NUMBER: "251921077915"
+          NEXT_PUBLIC_TELEGRAM_USERNAME: "Hana410"
+        run: |
+          npx prisma generate
+          npx next build --webpack
+
+      - name: Package .next folder
+        run: tar -czf next-build.tar.gz .next
+
+      - name: Publish Release Asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete cpanel-build --yes || true
+          gh release create cpanel-build next-build.tar.gz --title "cPanel Pre-built .next" --notes "Automated pre-built .next bundle for Yegara cPanel"
