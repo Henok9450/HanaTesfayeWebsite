@@ -117,7 +117,17 @@ export function Footer({
             <ul className="space-y-3 text-sm text-ivory/80">
               <li className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 shrink-0 text-gold-light mt-1" aria-hidden="true" />
-                <span>{address}</span>
+                <div className="space-y-1">
+                  <span className="block">{address}</span>
+                  <a
+                    href={siteConfig.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block text-xs text-gold-light underline underline-offset-4 hover:text-ivory"
+                  >
+                    {dict.common.viewOnMap}
+                  </a>
+                </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock className="h-4 w-4 shrink-0 text-gold-light mt-1" aria-hidden="true" />

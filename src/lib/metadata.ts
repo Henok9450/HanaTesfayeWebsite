@@ -40,9 +40,9 @@ export function buildPageMetadata({
       type: "website",
       images: [
         {
-          url: "/images/office-placeholder.jpg",
-          width: 1200,
-          height: 675,
+          url: "/images/hana-portrait.jpg",
+          width: 900,
+          height: 1200,
           alt: `${siteConfig.brandName} — ${title}`,
         },
       ],
@@ -51,7 +51,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/office-placeholder.jpg"],
+      images: ["/images/hana-portrait.jpg"],
     },
   };
 }

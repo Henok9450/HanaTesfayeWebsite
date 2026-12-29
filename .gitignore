@@ -44,3 +44,5 @@ next-env.d.ts
 # local database & runtime uploads
 prisma/dev.db*
 /public/uploads/*
+next-build.zip
+next-build.tar.gz

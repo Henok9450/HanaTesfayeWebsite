@@ -78,6 +78,7 @@ export interface SiteDictionary {
     whatsappNotConfigured: string;
     whatsappPrefill: string;
     telegramCta: string;
+    viewOnMap: string;
     editableNotice: string;
   };
   home: {

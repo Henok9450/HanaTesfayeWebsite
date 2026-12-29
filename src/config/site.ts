@@ -13,7 +13,10 @@ export const siteConfig = {
   ).replace(/^@/, ""),
   contactPhone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+251 95 533 3858",
   secondaryPhone: process.env.NEXT_PUBLIC_SECONDARY_PHONE || "+251 92 107 7915",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hanatesfaye042@gmail.com",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@hanatesfayelegal.com",
+  googleMapsUrl:
+    process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL ||
+    "https://www.google.com/maps/search/?api=1&query=Federal+First+Instance+Court+Summit+Addis+Ababa+Ethiopia",
   officeAddress: {
     en:
       process.env.NEXT_PUBLIC_OFFICE_ADDRESS_EN ||

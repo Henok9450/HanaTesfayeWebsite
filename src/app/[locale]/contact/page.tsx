@@ -63,7 +63,17 @@ export default async function ContactPage({
                     <dt className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
                       {dict.contactPage.addressLabel}
                     </dt>
-                    <dd className="mt-1 text-charcoal">{address}</dd>
+                    <dd className="mt-1 text-charcoal space-y-1.5">
+                      <span className="block">{address}</span>
+                      <a
+                        href={siteConfig.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block text-xs font-medium text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold"
+                      >
+                        {dict.common.viewOnMap} →
+                      </a>
+                    </dd>
                   </div>
                 </div>
 

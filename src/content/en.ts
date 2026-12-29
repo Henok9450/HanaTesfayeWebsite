@@ -34,9 +34,9 @@ export const enDictionary: SiteDictionary = {
     positioning: "Trusted Counsel. Clear Direction. Confident Decisions.",
     placeholderTag: "Editorial Placeholder",
     portraitPlaceholderCaption:
-      "Hana Tesfaye Debele (LLB, LLM) — Attorney & Law Consultant, Addis Ababa.",
+      "Hana Tesfaye Debele (LLB, LLM) — Attorney-at-Law & Legal Consultant before All Federal Courts.",
     officePlaceholderCaption:
-      "Placeholder interior — to be replaced with verified office photography.",
+      "Independent legal counsel in Summit, Addis Ababa.",
     learnMore: "Learn More",
     viewAll: "View All",
     backToInsights: "Back to Legal Insights",
@@ -49,14 +49,16 @@ export const enDictionary: SiteDictionary = {
     whatsappPrefill:
       "Hello, I would like to request a legal consultation with Hana Tesfaye's office.",
     telegramCta: "Message via Telegram",
+    viewOnMap: "View on Google Maps",
     editableNotice:
       "Editable Content Notice: Specific biographical and credential placeholders should be verified and updated prior to publication.",
   },
   home: {
-    heroEyebrow: "Addis Ababa, Ethiopia — Independent Legal Counsel",
+    heroEyebrow:
+      "Hana Tesfaye Debele (LLB, LLM) — Attorney-at-Law & Legal Consultant before All Federal Courts",
     heroHeadline: "Clarity in Law. Confidence in Every Decision.",
     heroSubheadline:
-      "Professional legal guidance for businesses, individuals and organizations navigating legal matters in Ethiopia.",
+      "Corporate, commercial, contractual, divorce, succession, and federal court advocacy for businesses, organizations, and individuals in Addis Ababa, Ethiopia.",
     heroPrimaryCta: "Book a Consultation",
     heroSecondaryCta: "Explore Services",
     philosophyEyebrow: "Philosophy & Positioning",
@@ -243,18 +245,18 @@ export const enDictionary: SiteDictionary = {
         id: "general-legal-services",
         number: "04",
         slug: "general-legal-services",
-        title: "General Legal Services & Advocacy",
-        subtitle: "Advocacy on Any Legal Matter, Divorce & Succession",
+        title: "Federal Court Advocacy, Divorce & Succession",
+        subtitle: "Litigation, Family & Inheritance Matters",
         summary:
-          "Providing advocacy on any legal matter, accessible legal consultations, and dedicated representation in divorce, succession, and general legal matters.",
+          "Courtroom advocacy before all Federal Courts, alongside dedicated counsel in divorce, family, succession, and civil legal matters.",
         description:
-          "Individuals and organizations often encounter legal matters requiring both objective legal counsel and skilled courtroom advocacy. We provide advocacy on any legal matter, structured legal opinions, document guidance, and dedicated representation in divorce, succession, and civil matters.",
+          "Individuals and families often face pivotal personal and property matters requiring both clear legal counsel and capable courtroom representation. Hana Tesfaye Debele represents clients before all Federal Courts in divorce, succession, inheritance, and general civil matters.",
         scopeNote:
-          "[Editable Placeholder: Customize additional general legal service details as confirmed by Hana Tesfaye.]",
+          "Representing clients before all Federal Courts of Ethiopia.",
         keyMatters: [
-          "Advocacy and legal representation on any legal matter",
+          "Legal representation and advocacy before all Federal Courts",
           "Divorce and family law matters",
-          "Succession and inheritance matters",
+          "Succession, wills, and inheritance matters",
           "Initial legal assessments and written guidance",
           "Review of formal correspondence and legal notices",
           "Advisory support for non-profit and community organizations",

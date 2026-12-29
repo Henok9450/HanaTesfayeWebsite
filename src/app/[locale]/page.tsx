@@ -73,18 +73,24 @@ export default async function HomePage({
               </EditorialLink>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6 border-t editorial-border pt-6 sm:pt-8 max-w-lg">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6 border-t editorial-border pt-6 sm:pt-8 max-w-2xl">
               <div>
-                <p className="font-serif text-xl font-medium text-forest">{dict.common.location}</p>
+                <p className="font-serif text-xl font-medium text-forest">LLB, LLM</p>
+                <p className="mt-1 text-xs text-muted">
+                  {locale === "am" ? "ዲላ እና ሲቪል ሰርቪስ ዩኒቨርሲቲ" : "Dilla Univ. & ECSU"}
+                </p>
+              </div>
+              <div>
+                <p className="font-serif text-xl font-medium text-forest">
+                  {locale === "am" ? "ሁሉም ፌዴራል ፍ/ቤቶች" : "All Federal Courts"}
+                </p>
                 <p className="mt-1 text-xs text-muted">{dict.common.brandTitle}</p>
               </div>
               <div>
                 <p className="font-serif text-xl font-medium text-forest">EN / አማ</p>
-                <p className="mt-1 text-xs text-muted">{dict.nav.languageLabel}</p>
-              </div>
-              <div>
-                <p className="font-serif text-xl font-medium text-forest">04</p>
-                <p className="mt-1 text-xs text-muted">{dict.nav.practiceAreas}</p>
+                <p className="mt-1 text-xs text-muted">
+                  {locale === "am" ? "ሰሚት፣ አዲስ አበባ" : "Summit, Addis Ababa"}
+                </p>
               </div>
             </div>
           </div>
@@ -109,40 +115,26 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 2. Brand Philosophy & Five Core Values */}
+      {/* 2. Concise Practice Statement (Full values on About page) */}
       <section className="border-b editorial-border bg-ivory-soft">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-16">
           <Reveal>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-5 space-y-4">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-5">
                 <p className="text-xs font-medium uppercase tracking-[0.22em] text-gold">
                   {dict.home.philosophyEyebrow}
                 </p>
-                <h2 className="font-serif text-3xl font-medium text-forest sm:text-4xl lg:text-5xl leading-[1.15]">
+                <h2 className="mt-2 font-serif text-2xl font-medium text-forest sm:text-3xl leading-snug">
                   {dict.home.philosophyTitle}
                 </h2>
               </div>
               <div className="lg:col-span-7">
-                <p className="text-base sm:text-lg leading-relaxed text-charcoal/80">
+                <p className="text-base leading-relaxed text-charcoal/80">
                   {dict.home.philosophyBody}
                 </p>
               </div>
             </div>
           </Reveal>
-
-          <div className="mt-14 grid grid-cols-1 gap-px bg-charcoal/12 border editorial-border sm:grid-cols-2 lg:grid-cols-5">
-            {dict.home.values.map((val, idx) => (
-              <Reveal key={val.title} delay={idx * 0.05} className="bg-ivory-soft p-6 sm:p-7">
-                <span className="font-serif text-sm text-gold">0{idx + 1}</span>
-                <h3 className="mt-3 font-serif text-2xl font-medium text-forest">
-                  {val.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-charcoal/75">
-                  {val.description}
-                </p>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -219,9 +211,6 @@ export default async function HomePage({
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
-                <span className="absolute left-3 top-3 border border-ivory/40 bg-forest/90 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-ivory">
-                  {dict.common.placeholderTag}
-                </span>
               </div>
               <figcaption className="mt-3 px-1 text-xs text-muted">
                 {dict.common.officePlaceholderCaption}
@@ -360,6 +349,9 @@ export default async function HomePage({
                       </h3>
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-charcoal/80">
                         {item.excerpt}
+                      </p>
+                      <p className="mt-4 text-[11px] text-muted">
+                        {item.authorName} • {item.publishedAt}
                       </p>
                       <div className="mt-5 pt-4 border-t editorial-border">
                         <Link

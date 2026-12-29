@@ -94,6 +94,9 @@ export function InsightsFilter({
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-charcoal/80">
                   {article.excerpt}
                 </p>
+                <p className="mt-4 text-[11px] text-muted">
+                  {article.authorNote} • {article.publishedAt}
+                </p>
 
                 <div className="mt-6 pt-4 border-t editorial-border">
                   <Link

@@ -384,7 +384,7 @@ async function main() {
     defaultSeoDescriptionEn: enDictionary.meta.siteDescription,
     defaultSeoTitleAm: amDictionary.meta.siteTitle,
     defaultSeoDescriptionAm: amDictionary.meta.siteDescription,
-    contactEmail: "hanatesfaye042@gmail.com",
+    contactEmail: "info@hanatesfayelegal.com",
     contactPhone: "+251 95 533 3858",
     secondaryPhone: "+251 92 107 7915",
     whatsappNumber: "251921077915",
