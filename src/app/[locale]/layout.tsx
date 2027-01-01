@@ -7,6 +7,8 @@ import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { LangSync } from "@/components/MotionPrimitives";
 
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
@@ -34,15 +36,7 @@ export default async function LocaleLayout({
         <Header locale={locale} dict={dict} />
       </Suspense>
       <main id="main-content" className="flex-1">
-        <Suspense
-          fallback={
-            <div className="mx-auto max-w-7xl px-5 py-24 text-sm text-muted">
-              Loading...
-            </div>
-          }
-        >
-          {children}
-        </Suspense>
+        {children}
       </main>
       <Footer locale={locale} dict={dict} />
       <FloatingWhatsApp

@@ -1,4 +1,3 @@
-import { connection } from "next/server";
 import { ContentType, PublishStatus, Visibility } from "@prisma/client";
 import { prisma } from "./db";
 import { getCurrentAdmin } from "./auth";
@@ -105,65 +104,68 @@ export async function getPublicContentList({
   type?: ContentType;
   featuredHomeOnly?: boolean;
 }): Promise<PublicContentItem[]> {
-  await connection();
-  await promoteScheduledContent().catch(() => 0);
+  try {
+    await promoteScheduledContent().catch(() => 0);
 
-  const items = await prisma.contentItem.findMany({
-    where: {
-      status: PublishStatus.PUBLISHED,
-      ...(type ? { type } : {}),
-      ...(featuredHomeOnly ? { featuredHome: true } : {}),
-    },
-    orderBy: [{ featured: "desc" }, { publishedAt: "desc" }],
-    include: {
-      category: true,
-      featuredImage: true,
-      translations: true,
-      tags: { include: { tag: true } },
-    },
-  });
+    const items = await prisma.contentItem.findMany({
+      where: {
+        status: PublishStatus.PUBLISHED,
+        ...(type ? { type } : {}),
+        ...(featuredHomeOnly ? { featuredHome: true } : {}),
+      },
+      orderBy: [{ featured: "desc" }, { publishedAt: "desc" }],
+      include: {
+        category: true,
+        featuredImage: true,
+        translations: true,
+        tags: { include: { tag: true } },
+      },
+    });
 
-  return items.map((item) => {
-    const tr =
-      item.translations.find((t) => t.locale === locale) ||
-      item.translations.find((t) => t.locale === "en");
+    return items.map((item) => {
+      const tr =
+        item.translations.find((t) => t.locale === locale) ||
+        item.translations.find((t) => t.locale === "en");
 
-    return {
-      id: item.id,
-      type: item.type,
-      slug: item.slug,
-      status: item.status,
-      featured: item.featured,
-      featuredHome: item.featuredHome,
-      readTimeMinutes: item.readTimeMinutes,
-      authorName: item.authorName,
-      legalTopic: item.legalTopic,
-      publishedAt: (item.publishedAt ?? item.createdAt).toISOString().split("T")[0],
-      categoryName:
-        locale === "am"
-          ? item.category?.nameAm || item.category?.nameEn || ""
-          : item.category?.nameEn || "",
-      categorySlug: item.category?.slug || "",
-      tags: item.tags.map((t) =>
-        locale === "am" ? t.tag.nameAm || t.tag.nameEn : t.tag.nameEn
-      ),
-      coverImage: item.featuredImage?.url || "/images/insights-cover.jpg",
-      coverAlt:
-        (locale === "am"
-          ? item.featuredImage?.altTextAm
-          : item.featuredImage?.altTextEn) ||
-        tr?.title ||
-        "Editorial cover",
-      title: tr?.title || item.slug,
-      excerpt: tr?.excerpt || "",
-      bodyHtml: tr?.bodyHtml || "",
-      quotations: tr?.quotations || "",
-      references: tr?.references || "",
-      seoTitle: tr?.seoTitle || tr?.title || "",
-      seoDescription: tr?.seoDescription || tr?.excerpt || "",
-      canonicalUrl: tr?.canonicalUrl || "",
-    };
-  });
+      return {
+        id: item.id,
+        type: item.type,
+        slug: item.slug,
+        status: item.status,
+        featured: item.featured,
+        featuredHome: item.featuredHome,
+        readTimeMinutes: item.readTimeMinutes,
+        authorName: item.authorName,
+        legalTopic: item.legalTopic,
+        publishedAt: (item.publishedAt ?? item.createdAt).toISOString().split("T")[0],
+        categoryName:
+          locale === "am"
+            ? item.category?.nameAm || item.category?.nameEn || ""
+            : item.category?.nameEn || "",
+        categorySlug: item.category?.slug || "",
+        tags: item.tags.map((t) =>
+          locale === "am" ? t.tag.nameAm || t.tag.nameEn : t.tag.nameEn
+        ),
+        coverImage: item.featuredImage?.url || "/images/insights-cover.jpg",
+        coverAlt:
+          (locale === "am"
+            ? item.featuredImage?.altTextAm
+            : item.featuredImage?.altTextEn) ||
+          tr?.title ||
+          "Editorial cover",
+        title: tr?.title || item.slug,
+        excerpt: tr?.excerpt || "",
+        bodyHtml: tr?.bodyHtml || "",
+        quotations: tr?.quotations || "",
+        references: tr?.references || "",
+        seoTitle: tr?.seoTitle || tr?.title || "",
+        seoDescription: tr?.seoDescription || tr?.excerpt || "",
+        canonicalUrl: tr?.canonicalUrl || "",
+      };
+    });
+  } catch {
+    return [];
+  }
 }
 
 export async function getPublicContentBySlug({
@@ -180,7 +182,6 @@ export async function getPublicContentBySlug({
   forMetadata?: boolean;
 }): Promise<PublicContentItem | null> {
   if (!forMetadata) {
-    await connection();
     await promoteScheduledContent().catch(() => 0);
   }
 
